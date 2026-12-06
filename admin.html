@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#19493f">
+    <title>Admin dashboard | Dr. Asmita Dental Clinic</title>
+    <link rel="stylesheet" href="admin.css">
+    <script src="admin.js" defer></script>
+  </head>
+  <body>
+    <main class="admin-shell">
+      <a class="admin-brand" href="/"><span class="brand-mark">✳</span><span><strong>Dr. Asmita</strong><small>Dental Clinic · Rau</small></span></a>
+      <section class="admin-auth" id="admin-auth" hidden>
+        <p class="eyebrow">Clinic administration</p>
+        <h1 id="auth-title">Admin sign in</h1>
+        <p class="muted" id="auth-intro">Sign in to securely view and manage clinic appointments.</p>
+        <form id="admin-login-form" class="admin-form">
+          <label>Email address<input name="email" type="email" autocomplete="username" required></label>
+          <label>Password<input name="password" type="password" autocomplete="current-password" minlength="10" required></label>
+          <button type="submit" class="primary-button">Sign in</button>
+          <p class="form-message" id="login-message" role="status"></p>
+        </form>
+        <form id="admin-setup-form" class="admin-form" hidden>
+          <label>One-time setup key<input name="setupKey" type="password" autocomplete="off" required></label>
+          <label>Admin name<input name="name" autocomplete="name" minlength="2" maxlength="100" required></label>
+          <label>Email address<input name="email" type="email" autocomplete="email" required></label>
+          <label>Phone number<input name="phone" type="tel" autocomplete="tel" minlength="7" required></label>
+          <label>Password <small>(at least 10 characters)</small><input name="password" type="password" autocomplete="new-password" minlength="10" required></label>
+          <button type="submit" class="primary-button">Create admin account</button>
+          <p class="form-message" id="setup-message" role="status"></p>
+          <p class="setup-help">For security, the one-time setup key is shown in the server terminal. Create the first admin only on a trusted device.</p>
+        </form>
+      </section>
+
+      <section class="dashboard" id="dashboard" hidden>
+        <header class="dashboard-header">
+          <div><p class="eyebrow">Clinic administration</p><h1>Appointments</h1><p class="muted">Review booking requests and update their status.</p></div>
+          <div class="admin-user"><span id="admin-name"></span><button id="logout-button" class="secondary-button" type="button">Sign out</button></div>
+        </header>
+        <div class="stats-grid" id="stats-grid"></div>
+        <section class="appointments-panel">
+          <div class="panel-heading"><div><h2>All appointments</h2><p class="muted">Patient contact details are visible only to clinic admins.</p></div><button id="refresh-button" class="secondary-button" type="button">Refresh</button></div>
+          <div class="filter-row">
+            <label for="status-filter">Filter by status</label>
+            <select id="status-filter"><option value="all">All appointments</option><option value="pending">Pending</option><option value="confirmed">Confirmed</option><option value="completed">Completed</option><option value="cancelled">Cancelled</option></select>
+          </div>
+          <p class="form-message" id="dashboard-message" role="status"></p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Patient</th><th>Appointment</th><th>Contact</th><th>Patient note</th><th>Status</th></tr></thead>
+              <tbody id="appointment-rows"></tbody>
+            </table>
+          </div>
+          <p class="empty-state" id="empty-state" hidden>No appointments match this filter.</p>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>

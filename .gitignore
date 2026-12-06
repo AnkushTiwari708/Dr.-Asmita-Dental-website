@@ -1,0 +1,6 @@
+.env
+.env.*
+!.env.example
+node_modules/
+data/
+dr_asmita_dental_clinic_data.md
