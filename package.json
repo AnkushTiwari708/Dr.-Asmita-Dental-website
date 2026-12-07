@@ -4,6 +4,7 @@
   "private": true,
   "description": "Clinic website with MySQL-backed patient accounts and appointments",
   "scripts": {
+    "build": "node build-static.js",
     "start": "node --env-file-if-exists=.env server.js",
     "admin": "node --env-file-if-exists=.env server.js --setup-admin"
   },
